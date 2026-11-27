@@ -517,8 +517,8 @@ export default function GroupDashboardView({
               <span>Beranda</span>
             </a>
 
-            <a
-              href="#jadwal-tagihan"
+            <Link
+              href={`/dashboard/grup/${group.id_kelompok}/program`}
               className="inline-flex items-center gap-1.5 rounded-full text-on-surface-variant hover:text-on-surface px-3 py-1.5 font-label text-label-sm transition-colors"
             >
               <svg
@@ -538,12 +538,11 @@ export default function GroupDashboardView({
                 <path d="M12 22V12" />
               </svg>
               <span>Program &amp; Cicilan</span>
-            </a>
+            </Link>
 
-            <button
-              type="button"
-              onClick={() => handleOpenPayModal(activePeriod)}
-              className="inline-flex items-center gap-1.5 rounded-full text-on-surface-variant hover:text-on-surface px-3 py-1.5 font-label text-label-sm transition-colors cursor-pointer"
+            <Link
+              href={`/dashboard/grup/${group.id_kelompok}/transaksi`}
+              className="inline-flex items-center gap-1.5 rounded-full text-on-surface-variant hover:text-on-surface px-3 py-1.5 font-label text-label-sm transition-colors"
             >
               <svg
                 width="15"
@@ -562,10 +561,10 @@ export default function GroupDashboardView({
                 <path d="M8 15h5" />
               </svg>
               <span>Transaksi</span>
-            </button>
+            </Link>
 
-            <a
-              href="#panel-verifikasi"
+            <Link
+              href={`/dashboard/grup/${group.id_kelompok}/verifikasi`}
               className="inline-flex items-center gap-1.5 rounded-full text-on-surface-variant hover:text-on-surface px-3 py-1.5 font-label text-label-sm transition-colors"
             >
               <svg
@@ -588,7 +587,7 @@ export default function GroupDashboardView({
                   {pendingVerifications.length}
                 </span>
               )}
-            </a>
+            </Link>
 
             <button
               type="button"
@@ -615,7 +614,10 @@ export default function GroupDashboardView({
               <span>Laporan .xlsx</span>
             </button>
 
-            <span className="inline-flex items-center gap-1.5 rounded-full text-on-surface-variant px-3 py-1.5 font-label text-label-sm">
+            <Link
+              href={`/dashboard/grup/${group.id_kelompok}/anggota`}
+              className="inline-flex items-center gap-1.5 rounded-full text-on-surface-variant hover:text-on-surface px-3 py-1.5 font-label text-label-sm transition-colors"
+            >
               <svg
                 width="15"
                 height="15"
@@ -633,7 +635,7 @@ export default function GroupDashboardView({
                 <path d="M16 3.13a4 4 0 0 1 0 7.75" />
               </svg>
               <span>Anggota ({members.length})</span>
-            </span>
+            </Link>
           </nav>
 
           {/* Right: Pill Search Bar, Notification Bell, and Group Switcher Dropdown */}
@@ -665,7 +667,7 @@ export default function GroupDashboardView({
             </div>
 
             <Link
-              href="/dashboard"
+              href={`/dashboard/grup/${group.id_kelompok}/notifikasi`}
               aria-label="Notifikasi"
               className="relative w-9 h-9 rounded-full bg-surface-tint/70 border border-outline hover:bg-surface-tint inline-flex items-center justify-center text-on-surface-variant"
             >
@@ -1158,13 +1160,12 @@ export default function GroupDashboardView({
                           </button>
                         )}
 
-                        <button
-                          type="button"
-                          onClick={() => handleOpenPayModal(activePeriod)}
-                          className="inline-flex items-center gap-1.5 rounded-default bg-primary text-on-primary hover:bg-primary-deep px-4 py-2 font-label text-label-lg transition-colors shadow-sm cursor-pointer"
+                        <Link
+                          href={`/dashboard/grup/${group.id_kelompok}/bayar`}
+                          className="inline-flex items-center gap-1.5 rounded-default bg-primary text-on-primary hover:bg-primary-deep px-4 py-2 font-label text-label-lg transition-colors shadow-sm"
                         >
                           <span>Bayar / Unggah Bukti</span>
-                        </button>
+                        </Link>
                       </div>
                     </div>
                   )}
